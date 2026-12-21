@@ -1,0 +1,156 @@
+  :root{
+    --bg:#f3f4fb; --surface:#ffffff; --surface2:#eceef8; --ink:#17182e; --muted:#5b5e7a;
+    --line:#dde0f0; --accent:#6d28d9; --accent2:#0891b2; --accent-soft:#ede9fe;
+    --code-bg:#14142b; --code-ink:#e6e6ff; --shadow:0 10px 30px rgba(23,24,46,.08);
+    --preview-bg:#f8f9ff;
+  }
+  html[data-theme="dark"]{
+    --bg:#0d0e1c; --surface:#171830; --surface2:#1f2040; --ink:#f1f1fb; --muted:#a6a8c8;
+    --line:#2b2c52; --accent:#a78bfa; --accent2:#22d3ee; --accent-soft:#262052;
+    --code-bg:#0a0a1a; --code-ink:#e6e6ff; --shadow:0 10px 30px rgba(0,0,0,.35);
+    --preview-bg:#101126;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Outfit",system-ui,sans-serif; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    transition:background .25s,color .25s;
+  }
+  /* A própria página usa uma scrollbar estilizada */
+  ::-webkit-scrollbar{width:11px}
+  ::-webkit-scrollbar-track{background:var(--surface2)}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#7c3aed,#06b6d4);border-radius:99px;border:2px solid var(--surface2)}
+  /* Firefox: só onde o ::-webkit-scrollbar não existe (senão ele anula o degradê no Chrome) */
+  @supports not selector(::-webkit-scrollbar){
+    html{scrollbar-color:#7c3aed var(--surface2)}
+    .mock-body{scrollbar-color:#db2777 transparent;scrollbar-width:thin}
+  }
+
+  button{font-family:inherit;cursor:pointer;min-height:40px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:44px 0 8px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+  .hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+  .hero h1 .grad{background:linear-gradient(92deg,#7c3aed,#db2777 55%,#0891b2);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{color:var(--muted);font-size:1.08rem;margin:0 0 22px;max-width:34rem}
+  .stats{display:flex;gap:10px;flex-wrap:wrap}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 16px;box-shadow:var(--shadow)}
+  .stat b{font-size:1.25rem;display:block;line-height:1.1}
+  .stat span{color:var(--muted);font-size:.82rem}
+
+  .mock{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+  .mock-bar{display:flex;gap:7px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface2)}
+  .mock-bar i{width:11px;height:11px;border-radius:50%;display:block}
+  .mock-bar .url{margin-left:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:2px 14px;font-size:.78rem;color:var(--muted);font-family:"JetBrains Mono",monospace}
+  .mock-body{height:230px;overflow-y:scroll;padding:16px 34px 16px 20px;scrollbar-width:none}
+  .mock-body::-webkit-scrollbar{display:none}
+  .mock .fake-track{right:7px;top:58px;bottom:10px;width:10px;background:#fdf2f8}
+  .mock .fake-thumb{background:linear-gradient(180deg,#db2777,#f59e0b);border-radius:99px}
+  .mock-body h3{margin:0 0 8px;font-size:1.05rem}
+  .mock-body p{color:var(--muted);margin:0 0 12px;font-size:.92rem}
+  .mock-cursor{position:absolute;right:44px;bottom:52px;width:30px;height:30px;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3));animation:bob 2.6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(-14px,-10px) rotate(2deg)}}
+  @media (prefers-reduced-motion:reduce){.mock-cursor{animation:none}html{scroll-behavior:auto}}
+
+  /* ---------- Controles ---------- */
+  .controls{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);padding:16px 0 12px;margin-top:26px}
+  .controls-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .search{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:44px}
+  .search svg{flex:none;color:var(--muted)}
+  .search input{border:0;outline:0;background:transparent;color:var(--ink);font:inherit;width:100%;min-height:42px}
+  .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:8px 16px;font-weight:600;font-size:.92rem}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  html[data-theme="dark"] .chip[aria-pressed="true"]{color:#14142b}
+  .theme-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:8px 14px;font-weight:600}
+
+  /* ---------- Seções e cards ---------- */
+  section{padding:30px 0 6px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-head h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:0;font-weight:800;letter-spacing:-.01em}
+  .sec-head p{color:var(--muted);margin:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:18px;margin-top:18px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .card h3{margin:0;font-size:1.05rem}
+  .card .desc{color:var(--muted);font-size:.88rem;margin:2px 0 0}
+  .tag{flex:none;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:3px 10px}
+  .preview{border:1px solid var(--line);border-radius:12px;background:var(--preview-bg);height:148px;position:relative;overflow:hidden}
+  /* A barrinha da prévia é desenhada (trilha + polegar) para aparecer igual
+     em qualquer tela — no celular a barra nativa só surge enquanto rola.
+     A rolagem continua real; o código copiado é o CSS de verdade. */
+  .preview-scroll{height:100%;overflow-y:scroll;padding:12px 30px 12px 14px;overscroll-behavior:contain;scrollbar-width:none}
+  .preview-scroll::-webkit-scrollbar{display:none}
+  .fake-track{position:absolute;right:4px;top:6px;bottom:6px;border-radius:99px;pointer-events:none}
+  .fake-thumb{position:absolute;left:0;right:0;top:0;transition:opacity .25s}
+  .preview .row{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.9rem;color:var(--muted)}
+  .preview .row:last-child{border-bottom:0}
+  .preview .row b{color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:.8rem;background:var(--surface2);border-radius:7px;padding:1px 7px}
+  .cursor-preview{height:148px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;overflow:hidden}
+  .cursor-preview .big{font-size:1.9rem;line-height:1}
+  .cursor-preview span{color:var(--muted);font-size:.86rem;padding:0 10px}
+  .card-actions{display:flex;gap:8px;margin-top:auto}
+  .btn{flex:1;border-radius:11px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:700;padding:9px 10px;font-size:.92rem}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  html[data-theme="dark"] .btn.primary{color:#14142b}
+  .btn:active{transform:scale(.98)}
+  .empty{display:none;text-align:center;color:var(--muted);padding:36px 0;font-size:1rem}
+
+  /* ---------- Geradores ---------- */
+  .gen-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+  .gen{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);min-width:0;overflow:hidden}
+  .gen h3{margin:0 0 4px;font-size:1.12rem}
+  .gen>p{color:var(--muted);margin:0 0 16px;font-size:.92rem}
+  .field{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .field label{font-weight:600;font-size:.94rem}
+  .field .val{font-family:"JetBrains Mono",monospace;color:var(--muted);font-size:.85rem;min-width:52px;text-align:right}
+  input[type="color"]{width:52px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);padding:3px;cursor:pointer}
+  input[type="range"]{flex:1;accent-color:var(--accent);min-height:36px}
+  select{font:inherit;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
+  .toggle{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:99px;padding:7px 16px;font-weight:700}
+  .toggle[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+  html[data-theme="dark"] .toggle[aria-pressed="true"]{color:#14142b}
+  .gen .preview{margin-top:16px}
+  .gen-cursor-area{margin-top:16px;height:148px;border:1px dashed var(--line);border-radius:12px;background:var(--preview-bg);display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;padding:14px}
+
+  /* ---------- Código / modal ---------- */
+  .code-block{background:var(--code-bg);border-radius:14px;margin-top:14px;overflow:hidden;min-width:0;max-width:100%}
+  .code-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .code-head span{color:#b9b9e8;font-size:.84rem;font-weight:700}
+  .copy-btn{background:#7c3aed;color:#fff;border:0;border-radius:9px;padding:7px 16px;font-weight:700;font-size:.88rem;min-height:36px}
+  .copy-btn:active{transform:scale(.97)}
+  pre{margin:0;padding:14px 16px;max-width:100%;font-family:"JetBrains Mono",monospace;font-size:.82rem;line-height:1.6;color:var(--code-ink);white-space:pre-wrap;overflow-wrap:anywhere}
+  .overlay{position:fixed;inset:0;background:rgba(10,10,26,.62);backdrop-filter:blur(4px);z-index:60;display:none;align-items:flex-end;justify-content:center}
+  .overlay.open{display:flex}
+  .sheet{background:var(--surface);color:var(--ink);width:min(720px,100%);max-height:92dvh;overflow-y:auto;border-radius:22px 22px 0 0;padding:22px 22px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  @media(min-width:700px){.overlay{align-items:center;padding:22px}.sheet{border-radius:22px}}
+  .sheet-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+  .sheet h3{margin:0;font-size:1.35rem}
+  .sheet .desc{color:var(--muted);margin:4px 0 0}
+  .close-btn{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-size:1.1rem;line-height:1}
+  .sheet .preview,.sheet .gen-cursor-area{height:190px;margin-top:16px}
+  .note{background:var(--accent-soft);border-radius:12px;padding:12px 16px;font-size:.92rem;margin-top:16px}
+
+  /* ---------- Como usar ---------- */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:18px}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+  .step .n{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#7c3aed,#0891b2);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .step h3{margin:0 0 6px;font-size:1.02rem}
+  .step p{color:var(--muted);margin:0;font-size:.93rem}
+  .step code{font-family:"JetBrains Mono",monospace;font-size:.85em;background:var(--surface2);border-radius:6px;padding:1px 6px;color:var(--ink)}
+  footer{padding:40px 0 34px;color:var(--muted);text-align:center;font-size:.92rem}
+
+  .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:#17182e;color:#fff;border-radius:99px;padding:12px 22px;font-weight:700;z-index:80;transition:transform .3s,opacity .3s,visibility .3s;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center;opacity:0;visibility:hidden;pointer-events:none}
+  .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+  @media(max-width:820px){
+    .hero{grid-template-columns:1fr;padding-top:30px}
+    .gen-grid{grid-template-columns:minmax(0,1fr)}
+  }
+  @media(max-width:480px){
+    .grid{grid-template-columns:1fr}
+    .wrap{padding:0 14px}
+    .sheet{padding:18px 16px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }

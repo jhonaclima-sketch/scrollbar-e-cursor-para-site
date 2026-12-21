@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Scrollbar e Cursor para Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <h1>Scrollbar e <span class="grad">Cursor</span> para Site</h1>
+      <p class="lead">Barra de rolagem estilizada e cursor personalizado deixam qualquer site com cara profissional. Role dentro das caixinhas, passe o mouse nas áreas de cursor, clique em <b>Ver código</b> e copie o CSS pronto para colar no seu <b>style.css</b>.</p>
+      <div class="stats">
+        <div class="stat"><b id="statSb">–</b><span>scrollbars prontas</span></div>
+        <div class="stat"><b id="statCur">–</b><span>cursores prontos</span></div>
+        <div class="stat"><b>2</b><span>geradores ao vivo</span></div>
+      </div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="mock-bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span class="url">meusite.com.br</span></div>
+      <div class="mock-body">
+        <h3>Role aqui dentro ↓</h3>
+        <p>Esta janelinha já usa uma scrollbar com degradê rosa e laranja, igual às da vitrine abaixo.</p>
+        <p>É só copiar o código CSS e colar no seu projeto para a barra de rolagem do site inteiro ficar assim.</p>
+        <p>Também dá para aplicar só numa caixa específica, como um card de produtos ou uma lista de mensagens.</p>
+        <p>Continue rolando para ver a barrinha se mexer…</p>
+        <p>E repare na setinha roxa: é um cursor personalizado, feito só com CSS e um desenho SVG embutido.</p>
+        <p>Pronto, você chegou ao fim da demonstração. Agora escolha os seus modelos favoritos abaixo.</p>
+      </div>
+      <span class="fake-track" id="mockTrack"><span class="fake-thumb" id="mockThumb"></span></span>
+      <svg class="mock-cursor" viewBox="0 0 24 24"><path d="M5 3l14 7-6.5 1.5L9 18z" fill="#7c3aed" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="controls-row">
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Buscar: degradê, neon, coração, mãozinha…" aria-label="Buscar modelos">
+      </label>
+      <button class="theme-btn" id="themeBtn" type="button">🌙 Tema escuro</button>
+    </div>
+    <div class="controls-row" style="margin-top:10px" id="chips" role="group" aria-label="Filtrar modelos">
+      <button class="chip" data-filter="todos" aria-pressed="true" type="button">Todos</button>
+      <button class="chip" data-filter="scrollbar" aria-pressed="false" type="button">Scrollbars</button>
+      <button class="chip" data-filter="cursor" aria-pressed="false" type="button">Cursores</button>
+      <button class="chip" data-filter="degrade" aria-pressed="false" type="button">Degradê</button>
+      <button class="chip" data-filter="fina" aria-pressed="false" type="button">Fina e discreta</button>
+      <button class="chip" data-filter="personalizado" aria-pressed="false" type="button">Cursor personalizado</button>
+    </div>
+  </div>
+
+  <section id="sec-scrollbars">
+    <div class="sec-head">
+      <h2>Scrollbars estilizadas</h2>
+      <p>Role dentro de cada caixinha para ver a barra em ação.</p>
+    </div>
+    <div class="grid" id="sbGrid"></div>
+  </section>
+
+  <section id="sec-cursores">
+    <div class="sec-head">
+      <h2>Cursores personalizados</h2>
+      <p>Passe o mouse sobre cada área para ver o cursor mudar. No celular, abra no computador para testar.</p>
+    </div>
+    <div class="grid" id="curGrid"></div>
+  </section>
+
+  <p class="empty" id="emptyMsg">Nenhum modelo encontrado com essa busca. Tente outra palavra.</p>
+
+  <section id="geradores">
+    <div class="sec-head">
+      <h2>Geradores: monte o seu</h2>
+      <p>Ajuste as cores e tamanhos e copie o código gerado na hora.</p>
+    </div>
+    <div class="gen-grid">
+
+      <div class="gen">
+        <h3>Gerador de scrollbar</h3>
+        <p>Escolha as cores, a largura e o arredondamento da barrinha.</p>
+        <div class="field"><label for="gThumb">Cor da barrinha</label><input type="color" id="gThumb" value="#7c3aed"></div>
+        <div class="field"><label for="gThumb2">Segunda cor (degradê)</label><input type="color" id="gThumb2" value="#06b6d4"></div>
+        <div class="field"><label>Usar degradê</label><button class="toggle" id="gGrad" aria-pressed="true" type="button">Ligado</button></div>
+        <div class="field"><label for="gTrack">Cor do fundo (trilha)</label><input type="color" id="gTrack" value="#eceef8"></div>
+        <div class="field"><label for="gWidth">Largura</label><input type="range" id="gWidth" min="4" max="20" value="10"><span class="val" id="gWidthVal">10px</span></div>
+        <div class="field"><label for="gRadius">Arredondamento</label><input type="range" id="gRadius" min="0" max="20" value="99" step="1"><span class="val" id="gRadiusVal">total</span></div>
+        <div class="preview" id="genPreview">
+          <div class="preview-scroll" id="genScroll" tabindex="0" aria-label="Prévia rolável da sua scrollbar"></div>
+          <span class="fake-track" id="genTrack"><span class="fake-thumb" id="genThumbFake"></span></span>
+        </div>
+        <div class="code-block">
+          <div class="code-head"><span>CSS da sua scrollbar</span><button class="copy-btn" data-copy-target="genCode" type="button">Copiar</button></div>
+          <pre id="genCode"></pre>
+        </div>
+      </div>
+
+      <div class="gen">
+        <h3>Gerador de cursor</h3>
+        <p>Desenho em SVG embutido no CSS — não precisa de imagem nenhuma.</p>
+        <div class="field"><label for="cShape">Formato</label>
+          <select id="cShape">
+            <option value="anel">Anel</option>
+            <option value="ponto-anel">Ponto com anel</option>
+            <option value="mira">Mira</option>
+            <option value="coracao">Coração</option>
+            <option value="estrela">Estrela</option>
+            <option value="seta">Seta colorida</option>
+            <option value="diamante">Diamante</option>
+          </select>
+        </div>
+        <div class="field"><label for="cColor">Cor</label><input type="color" id="cColor" value="#db2777"></div>
+        <div class="field"><label for="cSize">Tamanho</label><input type="range" id="cSize" min="18" max="44" value="30"><span class="val" id="cSizeVal">30px</span></div>
+        <div class="gen-cursor-area" id="genCursorArea">Passe o mouse aqui para testar o seu cursor</div>
+        <div class="code-block">
+          <div class="code-head"><span>CSS do seu cursor</span><button class="copy-btn" data-copy-target="genCursorCode" type="button">Copiar</button></div>
+          <pre id="genCursorCode"></pre>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="como-usar">
+    <div class="sec-head"><h2>Como usar no seu site</h2></div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Copie o código</h3><p>Clique em <b>Copiar CSS</b> no modelo que gostou, ou em <b>Ver código</b> para escolher entre aplicar na página inteira ou só numa caixa.</p></div>
+      <div class="step"><div class="n">2</div><h3>Cole no style.css</h3><p>Abra o <code>style.css</code> do seu projeto no VS Code e cole o código no final do arquivo. Não precisa mudar nada no HTML.</p></div>
+      <div class="step"><div class="n">3</div><h3>Troque as cores</h3><p>Os códigos de cor (como <code>#7c3aed</code>) podem ser trocados pelas cores do seu site. Use a vitrine de Cores e Degradês para escolher.</p></div>
+      <div class="step"><div class="n">4</div><h3>Funciona nos navegadores</h3><p>O código já inclui a versão do Chrome/Edge (<code>::-webkit-scrollbar</code>) e a do Firefox (<code>scrollbar-color</code>). No celular, a barra aparece só enquanto rola.</p></div>
+    </div>
+  </section>
+
+  <footer>Feito para colar direto nos seus projetos — troque as cores e deixe com a cara do seu site.</footer>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <div class="sheet-top">
+      <div><h3 id="sheetTitle"></h3><p class="desc" id="sheetDesc"></p></div>
+      <button class="close-btn" id="closeBtn" type="button" aria-label="Fechar">✕</button>
+    </div>
+    <div id="sheetPreview"></div>
+    <div id="sheetCodes"></div>
+    <div class="note" id="sheetNote"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
